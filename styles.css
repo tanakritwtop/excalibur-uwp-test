@@ -1,0 +1,765 @@
+        body { font-family: 'Prompt', sans-serif; }
+        [x-cloak] { display: none !important; }
+        #uwp-rn-fab { display: none !important; }
+        .custom-scroll {
+            -webkit-overflow-scrolling: touch;
+            overflow-x: auto;
+        }
+        
+/* ==========================================
+ * Build 34: Unified Sticky Nav Scroll + Pagination Dark Mode
+ * ========================================== */
+.uwp-nav-tabs-scroll {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+.uwp-nav-tabs-scroll::-webkit-scrollbar {
+    display: none;
+}
+body.uwp-theme-dark .uwp-pagination-bar {
+    border-color: rgba(59, 130, 246, 0.25) !important;
+}
+body.uwp-theme-dark .uwp-pagination-bar button {
+    background-color: #0f1c36 !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+body.uwp-theme-dark .uwp-pagination-bar button:hover:not(:disabled) {
+    background-color: #1e293b !important;
+}
+
+
+/* ==========================================
+ * Build 35: Frosted Glass Nav Depth + Dark Mode Bell Contrast
+ * ========================================== */
+.uwp-header-bar {
+    background: linear-gradient(135deg, #060d1f 0%, #0d1f47 52%, #091533 100%) !important;
+    border-bottom: 1px solid rgba(96, 165, 250, 0.24) !important;
+    box-shadow: 0 4px 20px -4px rgba(2, 6, 23, 0.45);
+}
+body.uwp-theme-light .uwp-nav-bar {
+    background: rgba(255, 255, 255, 0.86) !important;
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    border-bottom: 1px solid rgba(191, 219, 254, 0.85) !important;
+}
+body.uwp-theme-light .uwp-nav-bar.uwp-nav-elevated {
+    box-shadow: 0 10px 28px -8px rgba(15, 23, 42, 0.16), 0 2px 6px -1px rgba(37, 99, 235, 0.08) !important;
+}
+body.uwp-theme-dark .uwp-nav-bar {
+    background: rgba(10, 20, 44, 0.86) !important;
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    border-bottom: 1px solid rgba(59, 130, 246, 0.28) !important;
+}
+body.uwp-theme-dark .uwp-nav-bar.uwp-nav-elevated {
+    box-shadow: 0 12px 30px -6px rgba(2, 6, 23, 0.75), 0 1px 0 rgba(96, 165, 250, 0.15) !important;
+}
+body.uwp-theme-dark .uwp-compact-brand {
+    color: #e2e8f0 !important;
+}
+.uwp-nav-bar button.uwp-tab-active,
+body.uwp-theme-dark .uwp-nav-bar button.uwp-tab-active {
+    box-shadow: 0 6px 18px -4px rgba(37, 99, 235, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+}
+body.uwp-theme-dark .uwp-nav-dropdown {
+    background-color: #0f1c36 !important;
+    border-color: rgba(59, 130, 246, 0.32) !important;
+    box-shadow: 0 20px 40px -10px rgba(2, 6, 23, 0.85) !important;
+}
+body.uwp-theme-dark .uwp-nav-dropdown .text-slate-800 {
+    color: #f1f5f9 !important;
+}
+body.uwp-theme-dark .uwp-nav-dropdown .text-slate-500 {
+    color: #94a3b8 !important;
+}
+body.uwp-theme-dark .uwp-nav-dropdown .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+    border-color: rgba(59, 130, 246, 0.22) !important;
+}
+body.uwp-theme-dark .uwp-nav-dropdown button:hover {
+    background-color: rgba(30, 58, 138, 0.38) !important;
+}
+
+@media print {
+    @page {
+        margin: 10mm;
+    }
+
+    body.uwp-print-portrait:not(.uwp-printing-checklist) {
+        page: portraitPage;
+    }
+
+    body:not(.uwp-print-portrait):not(.uwp-printing-checklist):not(.uwp-printing-release-notes) {
+        page: landscapePage;
+    }
+
+    body.uwp-print-landscape:not(.uwp-printing-checklist) {
+        page: landscapePage;
+    }
+
+    @page portraitPage {
+        size: A4 portrait;
+        margin: 10mm;
+    }
+
+    @page landscapePage {
+        size: A4 landscape;
+        margin: 10mm;
+    }
+
+    html:has(body.uwp-printing-checklist),
+    body.uwp-printing-checklist {
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+    }
+
+    body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        overflow: visible !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+
+    /* โหมดพิมพ์ Release Notes & Version History */
+body.uwp-printing-release-notes > *:not(#uwp-rn-print-temp) {
+    display: none !important;
+}
+
+body.uwp-printing-release-notes #uwp-rn-print-temp,
+body.uwp-printing-release-notes #uwp-rn-print-temp * {
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+body.uwp-printing-release-notes #uwp-rn-print-temp {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    padding: 16px !important;
+}
+
+body.uwp-printing-release-notes #uwp-rn-print-temp button,
+body.uwp-printing-release-notes #uwp-rn-print-temp .no-print {
+    display: none !important;
+}
+
+    /* โหมดพิมพ์กระดาษเช็กลิสต์: ซ่อนเมนู ปุ่มกด และ modal แต่เปิดหน้าเช็กลิสต์ */
+    body.uwp-printing-checklist #uwp-rn-fab,
+    body.uwp-printing-checklist [x-show="inspectionSubmitted"],
+    body.uwp-printing-checklist .no-print,
+    body.uwp-printing-checklist .no-print *,
+    body.uwp-printing-checklist header,
+    body.uwp-printing-checklist nav,
+    body.uwp-printing-checklist .fixed.inset-0 {
+        display: none !important;
+    }
+
+    /* บังคับเปิดแสดงผลเฉพาะกล่องหน้าประเมิน/เช็กลิสต์ตอนกดพิมพ์ */
+    body.uwp-printing-checklist [x-show*="start_inspection"],
+    body.uwp-printing-checklist #checklist-print-area {
+        display: block !important;
+        visibility: visible !important;
+        width: 100% !important;
+        position: static !important;
+    }
+
+    /* ซ่อน modal / workbench / overlay ทั้งหมดเวลาพิมพ์ (ยกเว้นโหมดพิมพ์ Instant Report) */
+    body:not(.uwp-printing-instant-report) .fixed.inset-0,
+    [x-show*="testWorkbenchModal"],
+    body:not(.uwp-printing-instant-report) [x-show*="Modal"],
+    body:not(.uwp-printing-instant-report) [x-show*="modal"] {
+        display: none !important;
+    }
+
+    /* โหมดพิมพ์หน้า View Report (Instant Assessment Report) */
+    body.uwp-printing-instant-report header,
+    body.uwp-printing-instant-report nav,
+    body.uwp-printing-instant-report main,
+    body.uwp-printing-instant-report .no-print,
+    body.uwp-printing-instant-report .fixed.inset-0:not([x-show="reportModal.open"]) {
+        display: none !important;
+    }
+    body.uwp-printing-instant-report .print\:hidden {
+        display: none !important;
+    }
+    body.uwp-printing-instant-report .print\:block {
+        display: block !important;
+    }
+
+    body.uwp-printing-instant-report [x-show="reportModal.open"] {
+        display: block !important;
+        position: static !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        overflow: visible !important;
+    }
+
+    body.uwp-printing-instant-report [x-show="reportModal.open"] > div {
+        max-width: 100% !important;
+        max-height: none !important;
+        box-shadow: none !important;
+        border: none !important;
+    }
+
+    body.uwp-printing-instant-report .print-area {
+        overflow: visible !important;
+        max-height: none !important;
+        padding: 0 !important;
+    }
+
+        /* แสดงเฉพาะตารางรายงานที่สร้างขึ้นตอนกด Export PDF */
+        #uwp-print-report-area {
+            display: block !important;
+            width: 100% !important;
+            position: static !important;
+            background: #ffffff !important;
+        }
+
+        #uwp-print-report-area table {
+            width: 100% !important;
+            border-collapse: collapse !important;
+            font-size: 10px !important;
+        }
+
+       #uwp-print-report-area th,
+    #uwp-print-report-area td {
+        border: 1px solid #cbd5e1 !important;
+        padding: 5px 6px !important;
+        text-align: left !important;
+        word-break: break-word !important;
+    }
+
+
+
+    #uwp-print-report-area th:nth-child(5),
+    #uwp-print-report-area td:nth-child(5) {
+        white-space: nowrap !important;
+    }
+
+        #uwp-print-report-area th {
+            background-color: #f1f5f9 !important;
+            font-weight: 700 !important;
+        }
+
+        #uwp-print-report-area tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+}
+
+
+
+/* ==================== ESPADA : EXCALIBUR (UWP) - BLUE BLENDED LIGHT & DARK THEME (BUILD 26) ==================== */
+:root {
+    --uwp-bg: #f1f6ff;
+    --uwp-surface: #ffffff;
+    --uwp-border: #dbeafe;
+    --uwp-accent: #1d4ed8;
+}
+
+body.uwp-theme-light .uwp-main-shell {
+    background: linear-gradient(180deg, #eef5ff 0%, #f8fbff 45%, #f1f5f9 100%) !important;
+    color: #0f172a;
+}
+
+
+
+body.uwp-theme-light .uwp-nav-bar {
+    background: rgba(255, 255, 255, 0.90) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom-color: #dbeafe !important;
+}
+
+.uwp-nav-bar button.uwp-tab-active,
+.uwp-nav-bar button.uwp-tab-active i,
+body.uwp-theme-dark .uwp-nav-bar button.uwp-tab-active,
+body.uwp-theme-dark .uwp-nav-bar button.uwp-tab-active i {
+    color: #ffffff !important;
+}
+
+/* Dark Mode (Deep Navy + Sapphire Blue Blend, High-Contrast across main AND all Modals) */
+body.uwp-theme-dark {
+    background-color: #060d1c !important;
+    color: #e2e8f0 !important;
+}
+
+body.uwp-theme-dark .uwp-main-shell {
+    background: linear-gradient(180deg, #071024 0%, #0b162d 50%, #091326 100%) !important;
+    color: #e2e8f0 !important;
+}
+
+body.uwp-theme-dark .uwp-nav-bar {
+    background: rgba(11, 23, 48, 0.92) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom-color: rgba(59, 130, 246, 0.24) !important;
+}
+
+body.uwp-theme-dark .uwp-nav-bar button {
+    color: #cbd5e1;
+}
+
+body.uwp-theme-dark .uwp-nav-bar button:hover {
+    color: #ffffff;
+    background-color: rgba(37, 99, 235, 0.16);
+}
+
+body.uwp-theme-dark .uwp-nav-dropdown {
+    background-color: #0f1f3d !important;
+    border-color: #254578 !important;
+    color: #e2e8f0 !important;
+}
+body.uwp-theme-dark .uwp-nav-dropdown .bg-indigo-50,
+body.uwp-theme-dark .uwp-nav-dropdown .bg-blue-50 {
+    background-color: rgba(59, 130, 246, 0.22) !important;
+    color: #93c5fd !important;
+}
+body.uwp-theme-dark .uwp-nav-dropdown .bg-emerald-50 {
+    background-color: rgba(16, 185, 129, 0.22) !important;
+    color: #6ee7b7 !important;
+}
+body.uwp-theme-dark .uwp-nav-dropdown .bg-purple-50 {
+    background-color: rgba(168, 85, 247, 0.22) !important;
+    color: #d8b4fe !important;
+}
+body.uwp-theme-dark .uwp-nav-dropdown button:hover {
+    background-color: rgba(59, 130, 246, 0.14) !important;
+    color: #ffffff !important;
+}
+
+/* Dark surfaces for ALL nested .bg-white and pastel cards in main & Modals (.fixed.inset-0) */
+body.uwp-theme-dark main .bg-white,
+body.uwp-theme-dark .uwp-login-card,
+body.uwp-theme-dark .fixed.inset-0 .bg-white {
+    background-color: #0f1c36 !important;
+    border-color: #1e3a5f !important;
+    color: #e2e8f0 !important;
+}
+
+body.uwp-theme-dark main [class*="bg-slate-50"],
+body.uwp-theme-dark main [class*="bg-gray-50"],
+body.uwp-theme-dark main [class*="bg-blue-50"],
+body.uwp-theme-dark main [class*="bg-indigo-50"],
+body.uwp-theme-dark main [class*="bg-emerald-50"],
+body.uwp-theme-dark main [class*="bg-amber-50"],
+body.uwp-theme-dark main [class*="bg-rose-50"],
+body.uwp-theme-dark main [class*="bg-purple-50"],
+body.uwp-theme-dark .fixed.inset-0 [class*="bg-slate-50"],
+body.uwp-theme-dark .fixed.inset-0 [class*="bg-gray-50"],
+body.uwp-theme-dark .fixed.inset-0 [class*="bg-blue-50"],
+body.uwp-theme-dark .fixed.inset-0 [class*="bg-indigo-50"],
+body.uwp-theme-dark .fixed.inset-0 [class*="bg-emerald-50"],
+body.uwp-theme-dark .fixed.inset-0 [class*="bg-amber-50"],
+body.uwp-theme-dark .fixed.inset-0 [class*="bg-rose-50"],
+body.uwp-theme-dark .fixed.inset-0 [class*="bg-purple-50"] {
+    background-color: #132445 !important;
+    border-color: #244275 !important;
+    color: #e2e8f0 !important;
+}
+
+/* Badges -100/-200 in Dark Mode (main & Modals) */
+body.uwp-theme-dark main .bg-slate-100,
+body.uwp-theme-dark main .bg-slate-200,
+body.uwp-theme-dark main .bg-gray-100,
+body.uwp-theme-dark .fixed.inset-0 .bg-slate-100,
+body.uwp-theme-dark .fixed.inset-0 .bg-slate-200,
+body.uwp-theme-dark .fixed.inset-0 .bg-gray-100 {
+
+    background-color: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+body.uwp-theme-dark main .bg-blue-100,
+body.uwp-theme-dark main .bg-indigo-100,
+body.uwp-theme-dark .fixed.inset-0 .bg-blue-100,
+body.uwp-theme-dark .fixed.inset-0 .bg-indigo-100 {
+    background-color: rgba(59, 130, 246, 0.22) !important;
+    color: #bfdbfe !important;
+    border-color: rgba(96, 165, 250, 0.4) !important;
+}
+body.uwp-theme-dark main .bg-emerald-100,
+body.uwp-theme-dark .fixed.inset-0 .bg-emerald-100 {
+    background-color: rgba(16, 185, 129, 0.22) !important;
+    color: #a7f3d0 !important;
+    border-color: rgba(52, 211, 153, 0.4) !important;
+}
+body.uwp-theme-dark main .bg-amber-100,
+body.uwp-theme-dark .fixed.inset-0 .bg-amber-100 {
+    background-color: rgba(245, 158, 11, 0.22) !important;
+    color: #fde68a !important;
+    border-color: rgba(251, 191, 36, 0.4) !important;
+}
+body.uwp-theme-dark main .bg-rose-100,
+body.uwp-theme-dark main .bg-red-100,
+body.uwp-theme-dark .fixed.inset-0 .bg-rose-100,
+body.uwp-theme-dark .fixed.inset-0 .bg-red-100 {
+    background-color: rgba(244, 63, 94, 0.22) !important;
+    color: #fecdd3 !important;
+    border-color: rgba(251, 113, 133, 0.4) !important;
+}
+body.uwp-theme-dark main .bg-purple-100,
+body.uwp-theme-dark .fixed.inset-0 .bg-purple-100 {
+    background-color: rgba(168, 85, 247, 0.22) !important;
+    color: #e9d5ff !important;
+    border-color: rgba(192, 132, 252, 0.4) !important;
+}
+
+body.uwp-theme-dark main [class*="border-slate-"],
+body.uwp-theme-dark main [class*="border-gray-"],
+body.uwp-theme-dark main [class*="border-blue-100"],
+body.uwp-theme-dark main [class*="border-indigo-100"],
+body.uwp-theme-dark main [class*="border-emerald-200"],
+body.uwp-theme-dark main [class*="border-amber-200"],
+body.uwp-theme-dark .fixed.inset-0 [class*="border-slate-"],
+body.uwp-theme-dark .fixed.inset-0 [class*="border-gray-"],
+body.uwp-theme-dark .fixed.inset-0 [class*="border-indigo-"],
+body.uwp-theme-dark .fixed.inset-0 [class*="border-emerald-"],
+body.uwp-theme-dark .fixed.inset-0 [class*="border-rose-"] {
+    border-color: #233f70 !important;
+}
+
+/* High-contrast text in Dark Mode (BOTH main AND Modals .fixed.inset-0) */
+body.uwp-theme-dark main .text-slate-900,
+body.uwp-theme-dark main .text-slate-800,
+body.uwp-theme-dark main .text-gray-800,
+body.uwp-theme-dark main .text-gray-700,
+body.uwp-theme-dark main .text-indigo-950,
+body.uwp-theme-dark main .text-indigo-900,
+body.uwp-theme-dark main .text-blue-950,
+body.uwp-theme-dark main .text-emerald-950,
+body.uwp-theme-dark main .text-amber-950,
+body.uwp-theme-dark .uwp-login-card .text-slate-900,
+body.uwp-theme-dark .fixed.inset-0 .text-slate-900,
+body.uwp-theme-dark .fixed.inset-0 .text-slate-800,
+body.uwp-theme-dark .fixed.inset-0 .text-gray-800,
+body.uwp-theme-dark .fixed.inset-0 .text-gray-700,
+body.uwp-theme-dark .fixed.inset-0 .text-indigo-950,
+body.uwp-theme-dark .fixed.inset-0 .text-indigo-900,
+body.uwp-theme-dark .fixed.inset-0 .text-blue-950,
+body.uwp-theme-dark .fixed.inset-0 .text-emerald-950 {
+    color: #f1f5f9 !important;
+}
+
+body.uwp-theme-dark main .text-slate-700,
+body.uwp-theme-dark main .text-slate-600,
+body.uwp-theme-dark main .text-gray-600,
+body.uwp-theme-dark .uwp-login-card .text-slate-700,
+body.uwp-theme-dark .uwp-login-card .text-slate-600,
+body.uwp-theme-dark .fixed.inset-0 .text-slate-700,
+body.uwp-theme-dark .fixed.inset-0 .text-slate-600,
+body.uwp-theme-dark .fixed.inset-0 .text-gray-600 {
+    color: #cbd5e1 !important;
+}
+
+body.uwp-theme-dark main .text-slate-500,
+body.uwp-theme-dark main .text-slate-400,
+body.uwp-theme-dark main .text-gray-500,
+body.uwp-theme-dark .uwp-login-card .text-slate-500,
+body.uwp-theme-dark .fixed.inset-0 .text-slate-500,
+body.uwp-theme-dark .fixed.inset-0 .text-slate-400,
+body.uwp-theme-dark .fixed.inset-0 .text-gray-500 {
+    color: #94a3b8 !important;
+}
+
+body.uwp-theme-dark main .text-indigo-700,
+body.uwp-theme-dark main .text-indigo-800,
+body.uwp-theme-dark main .text-blue-700,
+body.uwp-theme-dark .fixed.inset-0 .text-indigo-700,
+body.uwp-theme-dark .fixed.inset-0 .text-indigo-800,
+body.uwp-theme-dark .fixed.inset-0 .text-blue-700 {
+    color: #93c5fd !important;
+}
+body.uwp-theme-dark main .text-emerald-700,
+body.uwp-theme-dark main .text-emerald-800,
+body.uwp-theme-dark .fixed.inset-0 .text-emerald-700,
+body.uwp-theme-dark .fixed.inset-0 .text-emerald-800 {
+    color: #6ee7b7 !important;
+}
+body.uwp-theme-dark main .text-amber-700,
+body.uwp-theme-dark main .text-amber-800,
+body.uwp-theme-dark .fixed.inset-0 .text-amber-700,
+body.uwp-theme-dark .fixed.inset-0 .text-amber-800 {
+    color: #fde68a !important;
+}
+body.uwp-theme-dark main .text-amber-900,
+body.uwp-theme-dark .fixed.inset-0 .text-amber-900 {
+    color: #fde68a !important;
+}
+body.uwp-theme-dark main .text-orange-800,
+body.uwp-theme-dark main .text-orange-900,
+body.uwp-theme-dark .fixed.inset-0 .text-orange-800,
+body.uwp-theme-dark .fixed.inset-0 .text-orange-900 {
+    color: #fdba74 !important;
+}
+body.uwp-theme-dark main .text-rose-900,
+body.uwp-theme-dark .fixed.inset-0 .text-rose-900 {
+    color: #fda4af !important;
+}
+body.uwp-theme-dark main .text-purple-900,
+body.uwp-theme-dark main .text-purple-950,
+body.uwp-theme-dark .fixed.inset-0 .text-purple-900,
+body.uwp-theme-dark .fixed.inset-0 .text-purple-950 {
+    color: #d8b4fe !important;
+}
+body.uwp-theme-dark main .text-rose-700,
+body.uwp-theme-dark main .text-rose-600,
+body.uwp-theme-dark .fixed.inset-0 .text-rose-700,
+body.uwp-theme-dark .fixed.inset-0 .text-rose-600 {
+    color: #fda4af !important;
+}
+
+body.uwp-theme-dark input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+body.uwp-theme-dark select,
+body.uwp-theme-dark textarea {
+    background-color: #0a1529 !important;
+    border-color: #254578 !important;
+    color: #f1f5f9 !important;
+}
+
+/* Native bright white calendar icon in Chrome/Edge Dark Mode (do NOT invert!) */
+body.uwp-theme-dark input[type="date"] {
+    color-scheme: dark;
+    cursor: pointer;
+}
+body.uwp-theme-dark input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.95;
+}
+
+body.uwp-theme-dark table thead tr {
+    background-color: #16294d !important;
+    color: #e2e8f0 !important;
+}
+
+body.uwp-theme-dark table tbody tr {
+    border-color: #1e3a5f !important;
+}
+
+body.uwp-theme-dark table tbody tr:hover {
+    background-color: rgba(37, 99, 235, 0.14) !important;
+}
+
+/* ==================== PRINT SAFETY (MUST BE LAST): CRISP EXECUTIVE WHITE PAPER ==================== */
+@media print {
+    .no-print,
+    header.no-print,
+    .uwp-nav-bar {
+        display: none !important;
+    }
+
+    .print\:hidden {
+        display: none !important;
+    }
+
+    .print\:block {
+        display: block !important;
+    }
+
+    html, body,
+    body.uwp-theme-light,
+    body.uwp-theme-dark,
+    body.uwp-theme-light .uwp-main-shell,
+    body.uwp-theme-dark .uwp-main-shell,
+    body.uwp-theme-dark main,
+    body.uwp-theme-dark main .bg-white,
+    body.uwp-theme-dark main [class*="bg-slate-"],
+    body.uwp-theme-dark main [class*="bg-blue-"],
+    body.uwp-theme-dark main [class*="bg-indigo-"],
+    body.uwp-theme-dark .fixed.inset-0,
+    body.uwp-theme-dark .fixed.inset-0 > div,
+    body.uwp-theme-dark .fixed.inset-0 .bg-white,
+    body.uwp-theme-dark .fixed.inset-0 [class*="bg-slate-"],
+    body.uwp-theme-dark .fixed.inset-0 [class*="bg-blue-"],
+    body.uwp-theme-dark .fixed.inset-0 [class*="bg-indigo-"],
+    body.uwp-theme-dark .print-area,
+    body.uwp-theme-dark #checklist-print-area {
+        background: #ffffff !important;
+        background-color: #ffffff !important;
+        color: #0f172a !important;
+        box-shadow: none !important;
+    }
+
+    body.uwp-printing-instant-report .fixed.inset-0 {
+        position: static !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        overflow: visible !important;
+    }
+
+    body.uwp-printing-instant-report .fixed.inset-0 > div {
+        max-width: 100% !important;
+        width: 100% !important;
+        max-height: none !important;
+        overflow: visible !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+
+    body.uwp-printing-instant-report .print-area,
+    #checklist-print-area {
+        padding: 0 !important;
+        overflow: visible !important;
+    }
+
+    body.uwp-theme-dark main *,
+    body.uwp-theme-dark .print-area *,
+    body.uwp-theme-dark #checklist-print-area * {
+        color: #0f172a !important;
+        box-shadow: none !important;
+    }
+
+    body.uwp-theme-dark table thead tr,
+    table thead tr {
+        background-color: #f1f5f9 !important;
+        color: #0f172a !important;
+    }
+
+    body.uwp-theme-dark .text-indigo-800,
+    body.uwp-theme-dark .text-blue-700,
+    .print-area .text-indigo-800 {
+        color: #1e40af !important;
+    }
+
+    body.uwp-theme-dark .text-emerald-700,
+    .print-area .text-emerald-700 {
+        color: #047857 !important;
+    }
+
+    body.uwp-theme-dark main [class*="border-"],
+    body.uwp-theme-dark .print-area [class*="border-"],
+    body.uwp-theme-dark #checklist-print-area [class*="border-"] {
+        border-color: #cbd5e1 !important;
+    }
+
+    body.uwp-theme-dark main .bg-slate-50,
+    body.uwp-theme-dark .print-area .bg-slate-50,
+    body.uwp-theme-dark #checklist-print-area .bg-slate-50 {
+        background-color: #f8fafc !important;
+    }
+
+    /* TAB 9: Print ONLY #uwp-print-report-area (1 clean page, no duplicate table, no mid-word breaks) */
+    body.uwp-printing-tab9-report > *:not(#uwp-print-report-area) {
+        display: none !important;
+    }
+    body.uwp-printing-tab9-report #uwp-print-report-area {
+        display: block !important;
+        width: 100% !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-family: 'Prompt', sans-serif !important;
+    }
+    #uwp-print-report-area table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        font-size: 10px !important;
+        line-height: 1.35 !important;
+    }
+    #uwp-print-report-area th,
+    #uwp-print-report-area td {
+        border: 1px solid #cbd5e1 !important;
+        padding: 5px 6px !important;
+        vertical-align: top !important;
+        text-align: left !important;
+        word-break: normal !important;
+        overflow-wrap: break-word !important;
+        color: #0f172a !important;
+    }
+    #uwp-print-report-area th {
+        background-color: #f1f5f9 !important;
+        font-weight: 700 !important;
+        white-space: nowrap !important;
+    }
+    #uwp-print-report-area td:nth-child(1),
+    #uwp-print-report-area td:nth-child(5),
+    #uwp-print-report-area td:nth-child(6),
+    #uwp-print-report-area td:nth-child(7),
+    #uwp-print-report-area td:nth-child(12) {
+        white-space: nowrap !important;
+    }
+}
+
+/* Build 39: Grade D Orange Badge Dark Mode Contrast */
+body.uwp-theme-dark .bg-orange-100 {
+    background-color: rgba(249, 115, 22, 0.22) !important;
+    color: #fdba74 !important;
+    border-color: rgba(251, 146, 60, 0.45) !important;
+}
+
+/* Build 40: Compact A4 Checklist Print */
+@page {
+    margin: 9mm 10mm;
+}
+
+
+/* Build 42: Dark Mode Cyan Card & Nav Admin Button + 1-Page Executive Dashboard Print */
+body.uwp-theme-dark .bg-cyan-50,
+body.uwp-theme-dark .bg-cyan-50\/70 {
+    background-color: rgba(8, 51, 68, 0.45) !important;
+    border-color: rgba(34, 211, 238, 0.35) !important;
+}
+body.uwp-theme-dark .text-cyan-950,
+body.uwp-theme-dark .text-cyan-700 {
+    color: #67e8f9 !important;
+}
+body.uwp-theme-dark .uwp-nav-bar .bg-indigo-50\/50 {
+    background-color: rgba(49, 46, 129, 0.55) !important;
+    color: #c7d2fe !important;
+    border-color: #818cf8 !important;
+}
+
+@media print {
+    body.uwp-printing-dashboard > *:not(#uwp-dash-print-temp) {
+        display: none !important;
+    }
+    body.uwp-printing-dashboard #uwp-dash-print-temp {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 4px !important;
+    }
+}
+
+
+/* Build 46: Language Tone Switcher Dark Mode Contrast */
+body.uwp-theme-dark .uwp-nav-dropdown .uwp-tone-switch {
+    background-color: #081022 !important;
+    border: 1px solid rgba(59, 130, 246, 0.3) !important;
+}
+body.uwp-theme-dark .uwp-nav-dropdown .uwp-tone-switch button.uwp-tone-idle {
+    color: #cbd5e1 !important;
+    background-color: transparent !important;
+}
+body.uwp-theme-dark .uwp-nav-dropdown .uwp-tone-switch button.uwp-tone-idle:hover {
+    color: #ffffff !important;
+    background-color: rgba(30, 58, 138, 0.4) !important;
+}
+body.uwp-theme-dark .uwp-nav-dropdown .uwp-tone-switch button.uwp-tone-active {
+    color: #ffffff !important;
+}
+
+
+/* V3.00 (Build 47): Investigation A4 Print */
+@media print {
+    body.uwp-printing-investigation > *:not(#uwp-inv-print-temp) {
+        display: none !important;
+    }
+    body.uwp-printing-investigation #uwp-inv-print-temp {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 8px !important;
+    }
+}
